@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  /* Core neutral palette (AGENTS.md 4.1) */
+  --color-paper: #f4f4f5;
+  --color-mist: #d9dadd;
+  --color-slate: #545456;
+  --color-ink: #1f2023;
+  --color-white: #ffffff;
+
+  /* Monthly backgrounds (Jan-Dec) */
+  --bg-jan: linear-gradient(165deg, #f2f1ee 0%, #eae9e5 52%, #d6d5d1 100%);
+  --bg-feb: #e8e4dc;
+  --bg-mar: #dde4e8;
+  --bg-apr: #e9dfe0;
+  --bg-mei: #dfe6dc;
+  --bg-jun: #e5e0ec;
+  --bg-jul: #ede6da;
+  --bg-agu: #d8e2e2;
+  --bg-sep: #eadcd3;
+  --bg-okt: #d9e1ec;
+  --bg-nov: #e6e9da;
+  --bg-des: #dedce3;
+
+  /* Spacing scale (multiples of 4px, AGENTS.md 4.3) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --s16: 64px;
+  --nav-offset-desktop: 96px;
+  --nav-offset-mobile: 192px;
+
+  /* Shape radii */
+  --radius-pill: 999px;
+  --radius-card: 16px;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-mist: var(--color-mist);
+  --color-slate: var(--color-slate);
+  --color-ink: var(--color-ink);
+  --color-white: var(--color-white);
+  --font-display: var(--font-oswald), sans-serif;
+  --font-sans: var(--font-nunito-sans), sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  /* Interactive cursor & focus visibility (antislop R-32, R-39) */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
