@@ -88,7 +88,8 @@ export default function PageDeck({
     setViewportWidth((prev) => (prev === nextWidth ? prev : nextWidth));
     setOverflowMap((prev) => {
       const changed = DECK_PAGES.some(
-        (p) => (prev[String(p.id)] ?? 0) !== (nextMap[String(p.id)] ?? 0)
+        (p) =>
+          Math.abs((prev[String(p.id)] ?? 0) - (nextMap[String(p.id)] ?? 0)) > 4
       );
       return changed ? nextMap : prev;
     });
@@ -324,14 +325,15 @@ export default function PageDeck({
           timelineBuildersRef.current[String(seg.month.id)];
         if (buildTimeline && interactionNorm > 0) {
           const internalTl = buildTimeline();
-          const tlDuration =
-            seg.month.template === "parallax" ? internalNorm : interactionNorm;
+          const startAtBeginning =
+            seg.month.template === "parallax" || seg.month.template === "table";
+          const tlDuration = startAtBeginning
+            ? internalNorm
+            : interactionNorm;
           internalTl.duration(tlDuration);
           master.add(
             internalTl,
-            seg.month.template === "parallax"
-              ? startNorm
-              : startNorm + overflowNorm
+            startAtBeginning ? startNorm : startNorm + overflowNorm
           );
         }
 
@@ -398,7 +400,11 @@ export default function PageDeck({
         );
       case "table":
         return (
-          <MemoryTable month={page} textured={page.textured ?? false} />
+          <MemoryTable
+            month={page}
+            textured={page.textured ?? false}
+            registerTimeline={reg}
+          />
         );
       case "film":
         return (

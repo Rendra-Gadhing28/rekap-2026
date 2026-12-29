@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { PHOTO_CARD_ASPECT } from "@/lib/photoAspect";
 import type { MonthConfig } from "@/types/memory";
 
 interface StackedCardsProps {
@@ -147,13 +148,18 @@ export default function StackedCards({
                   <div
                     className={`rounded-[16px] border border-ink/10 bg-paper p-4 shadow-md md:p-5 ${tiltClass}`}
                   >
-                    <div className="overflow-hidden rounded-[12px]">
+                    <div
+                      className={`mx-auto w-full max-w-[490px] overflow-hidden rounded-[12px] ${PHOTO_CARD_ASPECT.primary}`}
+                    >
                       <Image
                         src={photo.src}
                         alt={photo.alt}
                         width={photo.width}
                         height={photo.height}
-                        className="aspect-[6/5] max-h-[260px] w-full object-cover md:max-h-[310px]"
+                        style={{
+                          objectPosition: photo.focalPoint ?? "50% 35%",
+                        }}
+                        className="h-full w-full object-cover"
                       />
                     </div>
                     <div className="mt-3 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
@@ -184,13 +190,18 @@ export default function StackedCards({
                   <div
                     className={`stack-card-inner origin-top rounded-[16px] border border-ink/10 bg-paper p-4 shadow-md md:p-6 ${tiltClass}`}
                   >
-                    <div className="overflow-hidden rounded-[12px]">
+                    <div
+                      className={`mx-auto w-full max-w-[520px] overflow-hidden rounded-[12px] ${PHOTO_CARD_ASPECT.primary}`}
+                    >
                       <Image
                         src={photo.src}
                         alt={photo.alt}
                         width={photo.width}
                         height={photo.height}
-                        className="aspect-[6/5] h-auto w-full object-cover"
+                        style={{
+                          objectPosition: photo.focalPoint ?? "50% 35%",
+                        }}
+                        className="h-full w-full object-cover"
                       />
                     </div>
                     <div className="mt-4 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">

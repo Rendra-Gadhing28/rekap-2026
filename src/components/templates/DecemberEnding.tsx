@@ -7,6 +7,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { usePageTransition } from "@/components/PageTransitionContext";
 import { MONTHS } from "@/data/months";
+import { PHOTO_CARD_ASPECT } from "@/lib/photoAspect";
 import type { DeckPageConfig } from "@/types/memory";
 
 interface DecemberEndingProps {
@@ -36,25 +37,27 @@ export default function DecemberEnding({
           if (tiles.length > 0) {
             tl.fromTo(
               tiles,
-              { y: 20, opacity: 0 },
+              { y: 16, opacity: 0.92 },
               {
                 y: 0,
                 opacity: 1,
                 duration: 0.6,
                 stagger: 0.04,
                 ease: "power2.out",
+                immediateRender: false,
               }
             );
           }
           if (message) {
             tl.fromTo(
               message,
-              { y: 24, opacity: 0 },
+              { y: 20, opacity: 0.92 },
               {
                 y: 0,
                 opacity: 1,
                 duration: 0.6,
                 ease: "power2.out",
+                immediateRender: false,
               },
               "-=0.2"
             );
@@ -132,7 +135,7 @@ export default function DecemberEnding({
                     alt={cover.alt}
                     width={cover.width}
                     height={cover.height}
-                    className="aspect-[6/5] h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    className={`${PHOTO_CARD_ASPECT.primary} h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110`}
                   />
                 </div>
                 <span className="mt-2 font-sans text-xs font-semibold text-ink">

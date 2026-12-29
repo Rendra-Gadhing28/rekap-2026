@@ -524,8 +524,8 @@ export default function MemoryWheel({
         ref={wheelWrapperRef}
         className={`z-10 flex aspect-square items-center justify-center ${
           reducedMotion
-            ? "relative mx-auto my-auto w-[min(86vw,560px)]"
-            : "absolute w-[min(94vh,94vw)] md:w-[min(96vh,960px)]"
+            ? "relative mx-auto my-auto w-[min(96vw,700px)]"
+            : "absolute w-[min(117.5vh,117.5vw)] md:w-[min(120vh,1200px)]"
         }`}
       >
         {/* Subtle ambient contact light behind wheel for natural separation */}

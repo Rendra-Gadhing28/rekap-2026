@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { PHOTO_CARD_ASPECT } from "@/lib/photoAspect";
 import type { MonthConfig } from "@/types/memory";
 
 interface ParallaxPhotostripProps {
@@ -142,7 +143,7 @@ export default function ParallaxPhotostrip({
                               width={framePhoto.width}
                               height={framePhoto.height}
                               loading="lazy"
-                              className="aspect-[6/5] h-auto w-full object-cover transition-transform duration-700 ease-out hover:scale-110"
+                              className={`${PHOTO_CARD_ASPECT.primary} h-auto w-full object-cover transition-transform duration-700 ease-out hover:scale-110`}
                             />
                           </div>
                         );

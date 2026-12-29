@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Draggable } from "gsap/Draggable";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useAppStore } from "@/store/useAppStore";
+import { PHOTO_CARD_ASPECT } from "@/lib/photoAspect";
 import type { MonthConfig } from "@/types/memory";
 
 if (typeof window !== "undefined") {
@@ -14,6 +16,7 @@ if (typeof window !== "undefined") {
 interface MemoryTableProps {
   month: MonthConfig;
   textured?: boolean;
+  registerTimeline?: (build: () => gsap.core.Timeline) => void;
 }
 
 const COLUMN_SLOTS = [
@@ -24,18 +27,25 @@ const COLUMN_SLOTS = [
 
 const ROW_STRIDE_PX = 320;
 const POLAROID_HEIGHT_PX = 264;
+const ROWS_PER_BATCH = 3;
+const CARDS_PER_ROW = 3;
+const CARDS_PER_BATCH = ROWS_PER_BATCH * CARDS_PER_ROW;
 
 export default function MemoryTable({
   month,
   textured = false,
 }: MemoryTableProps) {
   const tableRef = useRef<HTMLDivElement>(null);
+  const playedBatchesRef = useRef<Set<number>>(new Set());
   const reducedMotion = useReducedMotion();
+  const activeMonth = useAppStore((s) => s.activeMonth);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
   const cards = month.photos;
+  const isPageActive = activeMonth === month.id;
 
-  const rowCount = Math.max(1, Math.ceil(cards.length / 3));
+  const rowCount = Math.max(1, Math.ceil(cards.length / CARDS_PER_ROW));
   const tableHeightPx = Math.max(680, rowCount * ROW_STRIDE_PX + 64);
+  const batchCount = Math.max(1, Math.ceil(cards.length / CARDS_PER_BATCH));
 
   const toggleFlip = (id: string) => {
     setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -61,12 +71,153 @@ export default function MemoryTable({
         },
       });
 
+      const placementCards = gsap.utils.toArray<HTMLElement>(
+        ".polaroid-placement",
+        bounds
+      );
+
+      // Prepare initial upper-right resting offsets only for batches not yet played
+      placementCards.forEach((card, index) => {
+        const batchIndex = Math.floor(index / CARDS_PER_BATCH);
+        if (playedBatchesRef.current.has(batchIndex)) return;
+
+        const fromX = 140 + (index % 3) * 28;
+        const fromY = -(110 + (Math.floor(index / 3) % ROWS_PER_BATCH) * 24);
+        const fromRot = (index % 2 === 0 ? 1 : -1) * (4 + (index % 3) * 1.5);
+        gsap.set(card, {
+          x: fromX,
+          y: fromY,
+          rotation: fromRot,
+          scale: 1.03,
+          opacity: 0,
+        });
+      });
+
       return () => {
+        gsap.killTweensOf(placementCards);
         instances.forEach((inst) => inst.kill());
       };
     },
     { scope: tableRef, dependencies: [reducedMotion] }
   );
+
+  useEffect(() => {
+    if (reducedMotion || !isPageActive) return;
+    const bounds = tableRef.current;
+    if (!bounds) return;
+
+    const placementCards = gsap.utils.toArray<HTMLElement>(
+      ".polaroid-placement",
+      bounds
+    );
+    if (placementCards.length === 0) return;
+
+    const playBatch = (batchIndex: number) => {
+      if (playedBatchesRef.current.has(batchIndex)) return;
+      playedBatchesRef.current.add(batchIndex);
+
+      const start = batchIndex * CARDS_PER_BATCH;
+      const end = Math.min(placementCards.length, start + CARDS_PER_BATCH);
+      for (let i = start; i < end; i++) {
+        const card = placementCards[i];
+        const localIdx = i - start;
+        gsap.to(card, {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.52,
+          delay: localIdx * 0.075,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
+      }
+    };
+
+    const observers: IntersectionObserver[] = [];
+    let rafId = 0;
+
+    const checkAllVisibleBatches = () => {
+      const vh = window.innerHeight || 900;
+
+      // Initial batch (first 3 rows): trigger when ~50% of gallery container or viewport is visible
+      if (!playedBatchesRef.current.has(0)) {
+        const rect = bounds.getBoundingClientRect();
+        const visiblePx = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+        const containerRatio = rect.height > 0 ? visiblePx / rect.height : 0;
+        const viewportRatio = vh > 0 ? visiblePx / vh : 0;
+
+        if (
+          visiblePx > 0 &&
+          (containerRatio >= 0.5 || viewportRatio >= 0.5)
+        ) {
+          playBatch(0);
+        }
+      }
+
+      // Subsequent 3-row batches: play once when batch area approaches the viewport
+      for (let batchIndex = 1; batchIndex < batchCount; batchIndex++) {
+        if (playedBatchesRef.current.has(batchIndex)) continue;
+        const anchorCard = placementCards[batchIndex * CARDS_PER_BATCH];
+        if (!anchorCard) continue;
+        const rect = anchorCard.getBoundingClientRect();
+        if (rect.top <= vh + 180 && rect.bottom >= -180) {
+          playBatch(batchIndex);
+        }
+      }
+    };
+
+    // Initial check + post-flip frame check so 3D PageCard transitions never miss Batch 0
+    checkAllVisibleBatches();
+    const timerId = window.setTimeout(checkAllVisibleBatches, 180);
+
+    const onScroll = () => {
+      if (playedBatchesRef.current.size >= batchCount) return;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(checkAllVisibleBatches);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    if (!playedBatchesRef.current.has(0)) {
+      const initialObserver = new IntersectionObserver(
+        () => {
+          checkAllVisibleBatches();
+          if (playedBatchesRef.current.has(0)) {
+            initialObserver.disconnect();
+          }
+        },
+        { threshold: [0, 0.15, 0.3, 0.5, 0.75] }
+      );
+      initialObserver.observe(bounds);
+      observers.push(initialObserver);
+    }
+
+    for (let batchIndex = 1; batchIndex < batchCount; batchIndex++) {
+      if (playedBatchesRef.current.has(batchIndex)) continue;
+      const anchorCard = placementCards[batchIndex * CARDS_PER_BATCH];
+      if (!anchorCard) continue;
+
+      const batchObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            playBatch(batchIndex);
+            batchObserver.disconnect();
+          }
+        },
+        { rootMargin: "0px 0px 180px 0px", threshold: 0.05 }
+      );
+      batchObserver.observe(anchorCard);
+      observers.push(batchObserver);
+    }
+
+    return () => {
+      window.clearTimeout(timerId);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, [reducedMotion, isPageActive, batchCount]);
 
   const fabricStyle = textured
     ? {
@@ -123,14 +274,15 @@ export default function MemoryTable({
                   perspective: "1000px",
                 }}
               >
-                <div
-                  className="relative w-full transition-transform duration-500"
-                  style={{
-                    height: `${POLAROID_HEIGHT_PX}px`,
-                    transformStyle: "preserve-3d",
-                    transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
-                  }}
-                >
+                <div className="polaroid-placement w-full">
+                  <div
+                    className="relative w-full transition-transform duration-500"
+                    style={{
+                      height: `${POLAROID_HEIGHT_PX}px`,
+                      transformStyle: "preserve-3d",
+                      transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
+                    }}
+                  >
                   <div
                     className="absolute inset-0 flex flex-col rounded-[8px] bg-white p-3 shadow-md"
                     style={{ backfaceVisibility: "hidden" }}
@@ -140,7 +292,7 @@ export default function MemoryTable({
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
-                      className="aspect-[6/5] h-auto w-full rounded-[4px] object-cover"
+                      className={`${PHOTO_CARD_ASPECT.polaroid} h-auto w-full rounded-[4px] object-cover`}
                     />
                     <span className="mt-3 font-sans text-xs text-slate">
                       {photo.date}
@@ -161,6 +313,7 @@ export default function MemoryTable({
                       Ketuk untuk balik
                     </span>
                   </div>
+                </div>
                 </div>
               </button>
             );
@@ -197,7 +350,7 @@ export default function MemoryTable({
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
-                      className="aspect-[6/5] h-auto w-full rounded-[8px] object-cover"
+                      className={`${PHOTO_CARD_ASPECT.polaroid} h-auto w-full rounded-[8px] object-cover`}
                     />
                     <span className="mt-3 font-sans text-xs text-slate">
                       {photo.date} · Ketuk untuk lihat catatan

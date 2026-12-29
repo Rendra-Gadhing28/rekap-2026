@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { PHOTO_CARD_ASPECT } from "@/lib/photoAspect";
 import type { MonthConfig } from "@/types/memory";
 
 interface FilmRollProps {
@@ -118,7 +119,7 @@ export default function FilmRoll({
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
-                className="aspect-[6/5] h-auto w-full object-cover transition-transform duration-700 ease-out hover:scale-110"
+                className={`${PHOTO_CARD_ASPECT.primary} h-auto w-full object-cover transition-transform duration-700 ease-out hover:scale-110`}
               />
             </div>
             {photo.caption && (
