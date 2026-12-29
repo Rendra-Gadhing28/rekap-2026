@@ -168,9 +168,16 @@ export default function MemoryTable({
       }
     };
 
-    // Initial check + post-flip frame check so 3D PageCard transitions never miss Batch 0
+    // Initial check + post-flip/scrub settle checks (PageDeck scrub is 0.6s) + guaranteed fallback
     checkAllVisibleBatches();
-    const timerId = window.setTimeout(checkAllVisibleBatches, 180);
+    const timer1 = window.setTimeout(checkAllVisibleBatches, 180);
+    const timer2 = window.setTimeout(checkAllVisibleBatches, 450);
+    const fallbackTimer = window.setTimeout(() => {
+      if (!playedBatchesRef.current.has(0)) {
+        playBatch(0);
+      }
+      checkAllVisibleBatches();
+    }, 750);
 
     const onScroll = () => {
       if (playedBatchesRef.current.size >= batchCount) return;
@@ -212,7 +219,9 @@ export default function MemoryTable({
     }
 
     return () => {
-      window.clearTimeout(timerId);
+      window.clearTimeout(timer1);
+      window.clearTimeout(timer2);
+      window.clearTimeout(fallbackTimer);
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       observers.forEach((obs) => obs.disconnect());

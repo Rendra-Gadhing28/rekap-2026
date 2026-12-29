@@ -43,6 +43,7 @@ export default function StackedCards({
             if (index === 0) return;
             const stepStart = (index - 1) / Math.max(1, cardEls.length - 1);
             const stepDur = 1 / Math.max(1, cardEls.length - 1);
+            const moveDur = stepDur * 0.72;
 
             tl.fromTo(
               card,
@@ -51,7 +52,7 @@ export default function StackedCards({
                 yPercent: 0,
                 opacity: 1,
                 scale: 1,
-                duration: stepDur,
+                duration: moveDur,
                 ease: "power2.out",
               },
               stepStart
@@ -67,7 +68,7 @@ export default function StackedCards({
                 { scale: fromScale },
                 {
                   scale: toScale,
-                  duration: stepDur,
+                  duration: moveDur,
                   ease: "none",
                 },
                 stepStart

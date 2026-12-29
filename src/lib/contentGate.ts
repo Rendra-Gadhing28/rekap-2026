@@ -1,6 +1,6 @@
 import type { ContentGateStatus, DeckPageConfig } from "@/types/memory";
 
-export const DEFAULT_FLIP_BUDGET_PX = 480;
+export const DEFAULT_FLIP_BUDGET_PX = 780;
 
 export interface DynamicDeckSegment {
   month: DeckPageConfig;
@@ -20,8 +20,9 @@ export function getTemplateInteractionPx(
   switch (month.template) {
     case "wheel":
       return month.id === 1 ? 1500 : 1200;
-    case "parallax":
     case "stack":
+      return Math.max(1200, Math.max(1, month.photos.length - 1) * 280);
+    case "parallax":
     case "mosaic":
       return 960;
     case "film": {

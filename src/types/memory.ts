@@ -16,6 +16,14 @@ export type ContentGateStatus =
   | "content-complete"
   | "flip-ready";
 
+export type AutoplayStatus =
+  | "idle"
+  | "preparing"
+  | "countdown"
+  | "playing"
+  | "paused"
+  | "completed";
+
 export type TemplateKind =
   | "wheel"
   | "parallax"

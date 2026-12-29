@@ -2,12 +2,14 @@
 
 import { create } from "zustand";
 import type {
+  AutoplayStatus,
   ContentGateStatus,
   DeckPageId,
   MonthId,
   NavigationDirection,
   TransitionStatus,
 } from "@/types/memory";
+import type { RecordingState } from "@/types/recording";
 
 export function isValidMonthId(id: number): id is MonthId {
   return Number.isInteger(id) && id >= 1 && id <= 12;
@@ -24,11 +26,21 @@ interface AppState {
   isTransitioning: boolean;
   isProgrammaticJump: boolean;
   isPendantLight: boolean;
+  autoplayStatus: AutoplayStatus;
+  isStudioOpen: boolean;
+  recordingState: RecordingState;
 
   setActiveMonth: (month: number) => void;
   setActiveDeckId: (deckId: DeckPageId) => void;
   setContentGateStatus: (status: ContentGateStatus) => void;
   setIsProgrammaticJump: (value: boolean) => void;
+  setAutoplayStatus: (status: AutoplayStatus) => void;
+  setIsStudioOpen: (open: boolean) => void;
+  setRecordingState: (state: RecordingState) => void;
+  startAutoplay: () => boolean;
+  pauseAutoplay: () => void;
+  stopAutoplay: () => void;
+  completeAutoplay: () => void;
   goToMonth: (monthId: number) => boolean;
   goToNextMonth: () => boolean;
   goToPreviousMonth: () => boolean;
@@ -50,6 +62,9 @@ export const useAppStore = create<AppState>((set, get) => ({
   isTransitioning: false,
   isProgrammaticJump: false,
   isPendantLight: false,
+  autoplayStatus: "idle",
+  isStudioOpen: false,
+  recordingState: "idle",
 
   setActiveMonth: (month) => {
     if (!isValidMonthId(month)) return;
@@ -176,5 +191,49 @@ export const useAppStore = create<AppState>((set, get) => ({
   setIsPendantLight: (value) =>
     set((state) =>
       state.isPendantLight === value ? state : { isPendantLight: value }
+    ),
+
+  setAutoplayStatus: (status) =>
+    set((state) =>
+      state.autoplayStatus === status ? state : { autoplayStatus: status }
+    ),
+
+  startAutoplay: () => {
+    const { autoplayStatus } = get();
+    if (
+      autoplayStatus === "preparing" ||
+      autoplayStatus === "countdown" ||
+      autoplayStatus === "playing"
+    ) {
+      return false;
+    }
+    set({ autoplayStatus: "preparing" });
+    return true;
+  },
+
+  pauseAutoplay: () => {
+    const { autoplayStatus } = get();
+    if (autoplayStatus !== "playing") return;
+    set({ autoplayStatus: "paused" });
+  },
+
+  stopAutoplay: () => {
+    const { autoplayStatus } = get();
+    if (autoplayStatus === "idle") return;
+    set({ autoplayStatus: "idle" });
+  },
+
+  completeAutoplay: () => {
+    set({ autoplayStatus: "completed" });
+  },
+
+  setIsStudioOpen: (open) =>
+    set((state) =>
+      state.isStudioOpen === open ? state : { isStudioOpen: open }
+    ),
+
+  setRecordingState: (recordingState) =>
+    set((state) =>
+      state.recordingState === recordingState ? state : { recordingState }
     ),
 }));

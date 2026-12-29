@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import YearPendant from "@/components/YearPendant";
 import ZigzagBackdrop from "@/components/ZigzagBackdrop";
+import CinematicAutoplay from "@/components/CinematicAutoplay";
+import RecordingStudio from "@/components/RecordingStudio";
 import { PageTransitionProvider } from "@/components/PageTransitionContext";
 import { useAppStore } from "@/store/useAppStore";
 
@@ -31,6 +33,8 @@ export default function Shell({ children }: { children: ReactNode }) {
       <ZigzagBackdrop />
       <Navbar />
       <YearPendant />
+      <CinematicAutoplay />
+      <RecordingStudio />
       <main id="main-content" className="relative z-10 flex flex-1 flex-col">
         {children}
       </main>

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Ref } from "react";
+import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import Image from "next/image";
 import { PHOTO_CARD_ASPECT } from "@/lib/photoAspect";
 import type { PhotoItem } from "@/types/memory";
@@ -18,7 +18,7 @@ export interface BentoGridTemplateProps {
   arrangement?: Partial<Record<string, BentoCardSpan>>;
   /** Optional featured photo ID; defaults to the first photo when highlightFeatured is true. */
   featuredPhotoId?: string;
-  /** Enables a 2x2 featured card when at least 4 photos are present. */
+  /** Enables a featured hierarchy on the primary card when at least 4 photos are present. */
   highlightFeatured?: boolean;
   /** Aspect ratio standard for standard cards: 7:5 (primary) or 4:3 (alternative). */
   aspectRatio?: BentoAspectOption;
@@ -40,14 +40,14 @@ const SPACING_CLASSES: Record<BentoSpacing, string> = {
   spacious: "gap-4 md:gap-6",
 };
 
-const SPAN_CLASSES: Record<BentoCardSpan, string> = {
-  featured: "col-span-2 row-span-1 sm:col-span-2 sm:row-span-2",
-  wide: "col-span-2 row-span-1",
-  tall: "col-span-1 row-span-2",
-  standard: "col-span-1 row-span-1",
+const COLUMN_GRID_CLASSES: Record<number, string> = {
+  1: "grid-cols-1",
+  2: "grid-cols-2",
+  3: "grid-cols-3",
+  4: "grid-cols-4",
 };
 
-function resolveCardSpan(
+function resolveCardVariant(
   photo: PhotoItem,
   index: number,
   total: number,
@@ -78,6 +78,22 @@ function resolveCardSpan(
   return "standard";
 }
 
+function getCardAspectClass(
+  variant: BentoCardSpan,
+  baseAspectClass: string
+): string {
+  switch (variant) {
+    case "featured":
+      return "aspect-[4/5]";
+    case "tall":
+      return "aspect-[5/6]";
+    case "wide":
+    case "standard":
+    default:
+      return baseAspectClass;
+  }
+}
+
 export default function BentoGridTemplate({
   photos,
   arrangement,
@@ -90,68 +106,142 @@ export default function BentoGridTemplate({
   className = "",
   gridRef,
 }: BentoGridTemplateProps) {
-  if (photos.length === 0) {
-    return null;
-  }
+  const firstOddCardRef = useRef<HTMLElement>(null);
+  const [columnCount, setColumnCount] = useState<number>(4);
+  const [evenOffsetPx, setEvenOffsetPx] = useState<number | null>(null);
 
   const baseAspectClass =
     aspectRatio === "4:3"
       ? PHOTO_CARD_ASPECT.polaroid
       : PHOTO_CARD_ASPECT.primary;
 
-  const isSmallCollection = photos.length <= 3;
+  // Responsive column count: 4 on desktop, 3 on tablet, 2 on mobile
+  useEffect(() => {
+    const updateColumns = () => {
+      const w = window.innerWidth;
+      const target = w >= 1024 ? 4 : w >= 640 ? 3 : 2;
+      const clamped = Math.max(1, Math.min(target, photos.length || 1));
+      setColumnCount((prev) => (prev === clamped ? prev : clamped));
+    };
+
+    const rafId = requestAnimationFrame(updateColumns);
+    window.addEventListener("resize", updateColumns, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", updateColumns);
+    };
+  }, [photos.length]);
+
+  // Measure actual first-row card height in column 1 so even-indexed columns
+  // align to ~50% of the preceding odd column's first card height.
+  useEffect(() => {
+    const firstCard = firstOddCardRef.current;
+    if (!firstCard || columnCount < 2) return;
+
+    const measureOffset = () => {
+      const height = firstCard.getBoundingClientRect().height;
+      if (height > 0) {
+        const nextOffset = Math.round(height * 0.5);
+        setEvenOffsetPx((prev) => (prev === nextOffset ? prev : nextOffset));
+      }
+    };
+
+    const rafId = requestAnimationFrame(measureOffset);
+    const observer = new ResizeObserver(measureOffset);
+    observer.observe(firstCard);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, [columnCount, photos.length, aspectRatio, highlightFeatured]);
+
+  const columns = useMemo(() => {
+    const cols: { photo: PhotoItem; index: number }[][] = Array.from(
+      { length: columnCount },
+      () => []
+    );
+    photos.forEach((photo, index) => {
+      cols[index % columnCount].push({ photo, index });
+    });
+    return cols;
+  }, [photos, columnCount]);
+
+  if (photos.length === 0) {
+    return null;
+  }
+
+  const gapClass = SPACING_CLASSES[spacing];
+  const gridColsClass = COLUMN_GRID_CLASSES[columnCount] ?? "grid-cols-4";
 
   return (
     <div
       ref={gridRef}
-      className={`mx-auto grid w-full ${maxWidthClassName} grid-flow-dense grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 ${
-        isSmallCollection
-          ? "auto-rows-auto"
-          : "auto-rows-[minmax(120px,18dvh)] md:auto-rows-[minmax(136px,20dvh)]"
-      } ${SPACING_CLASSES[spacing]} ${className}`}
+      className={`mx-auto grid w-full items-start ${maxWidthClassName} ${gridColsClass} ${gapClass} ${className}`}
     >
-      {photos.map((photo, index) => {
-        const span = resolveCardSpan(
-          photo,
-          index,
-          photos.length,
-          arrangement,
-          featuredPhotoId,
-          highlightFeatured
-        );
-        const spanClass = SPAN_CLASSES[span];
-        const useFixedAspect = isSmallCollection || span === "standard";
-        const captionText = photo.caption ?? photo.title;
+      {columns.map((colItems, colIndex) => {
+        // 1-based column number: 2, 4, 6... are even-indexed columns (colIndex 1, 3, 5...)
+        const isEvenColumn = (colIndex + 1) % 2 === 0;
+        const evenStyle =
+          isEvenColumn && columnCount >= 2
+            ? {
+                paddingTop:
+                  evenOffsetPx !== null
+                    ? `${evenOffsetPx}px`
+                    : "clamp(64px, 11vw, 136px)",
+              }
+            : undefined;
 
         return (
-          <figure
-            key={photo.id}
-            className={`group flex flex-col overflow-hidden rounded-[10px] bg-white p-1.5 shadow-sm ${spanClass}`}
+          <div
+            key={colIndex}
+            style={evenStyle}
+            className={`flex min-w-0 flex-col ${gapClass}`}
           >
-            <div
-              className={`relative w-full overflow-hidden rounded-[6px] bg-paper ${
-                useFixedAspect ? baseAspectClass : "h-full min-h-[120px] flex-1"
-              }`}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                priority={index === 0}
-                style={{
-                  objectPosition: photo.focalPoint ?? "50% 35%",
-                }}
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-            </div>
+            {colItems.map(({ photo, index }) => {
+              const variant = resolveCardVariant(
+                photo,
+                index,
+                photos.length,
+                arrangement,
+                featuredPhotoId,
+                highlightFeatured
+              );
+              const aspectClass = getCardAspectClass(variant, baseAspectClass);
+              const captionText = photo.caption ?? photo.title;
+              const isFirstOddCard = colIndex === 0 && index === 0;
 
-            {showCaptions && captionText && (
-              <figcaption className="mt-1.5 truncate px-1 font-sans text-xs text-slate">
-                {captionText}
-              </figcaption>
-            )}
-          </figure>
+              return (
+                <figure
+                  key={photo.id}
+                  ref={isFirstOddCard ? firstOddCardRef : undefined}
+                  className="group flex flex-col overflow-hidden rounded-[10px] bg-white p-1.5 shadow-sm"
+                >
+                  <div
+                    className={`relative w-full overflow-hidden rounded-[6px] bg-paper ${aspectClass}`}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      priority={index === 0}
+                      style={{
+                        objectPosition: photo.focalPoint ?? "50% 35%",
+                      }}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
+
+                  {showCaptions && captionText && (
+                    <figcaption className="mt-1.5 truncate px-1 font-sans text-xs text-slate">
+                      {captionText}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            })}
+          </div>
         );
       })}
     </div>

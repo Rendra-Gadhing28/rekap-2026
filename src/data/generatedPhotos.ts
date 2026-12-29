@@ -194,6 +194,186 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "note": "Kenangan Februari 2026 (09)",
       "width": 1200,
       "height": 1600
+    },
+    {
+      "id": "m2-p10",
+      "src": "/photos/2026/februari/10.avif",
+      "alt": "Foto 10 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 10",
+      "note": "Kenangan Februari 2026 (10)",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "id": "m2-p11",
+      "src": "/photos/2026/februari/11.avif",
+      "alt": "Foto 11 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 11",
+      "note": "Kenangan Februari 2026 (11)",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "id": "m2-p12",
+      "src": "/photos/2026/februari/12.avif",
+      "alt": "Foto 12 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 12",
+      "note": "Kenangan Februari 2026 (12)",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "id": "m2-p13",
+      "src": "/photos/2026/februari/13.avif",
+      "alt": "Foto 13 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 13",
+      "note": "Kenangan Februari 2026 (13)",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "m2-p14",
+      "src": "/photos/2026/februari/14.avif",
+      "alt": "Foto 14 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 14",
+      "note": "Kenangan Februari 2026 (14)",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "m2-p15",
+      "src": "/photos/2026/februari/15.avif",
+      "alt": "Foto 15 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 15",
+      "note": "Kenangan Februari 2026 (15)",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "m2-p16",
+      "src": "/photos/2026/februari/16.avif",
+      "alt": "Foto 16 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 16",
+      "note": "Kenangan Februari 2026 (16)",
+      "width": 1201,
+      "height": 1600
+    },
+    {
+      "id": "m2-p17",
+      "src": "/photos/2026/februari/17.avif",
+      "alt": "Foto 17 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 17",
+      "note": "Kenangan Februari 2026 (17)",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "m2-p18",
+      "src": "/photos/2026/februari/18.avif",
+      "alt": "Foto 18 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 18",
+      "note": "Kenangan Februari 2026 (18)",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "m2-p19",
+      "src": "/photos/2026/februari/19.avif",
+      "alt": "Foto 19 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 19",
+      "note": "Kenangan Februari 2026 (19)",
+      "width": 480,
+      "height": 1390
+    },
+    {
+      "id": "m2-p20",
+      "src": "/photos/2026/februari/20.avif",
+      "alt": "Foto 20 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 20",
+      "note": "Kenangan Februari 2026 (20)",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "m2-p21",
+      "src": "/photos/2026/februari/21.avif",
+      "alt": "Foto 21 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 21",
+      "note": "Kenangan Februari 2026 (21)",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "m2-p22",
+      "src": "/photos/2026/februari/22.avif",
+      "alt": "Foto 22 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 22",
+      "note": "Kenangan Februari 2026 (22)",
+      "width": 1296,
+      "height": 968
+    },
+    {
+      "id": "m2-p23",
+      "src": "/photos/2026/februari/23.avif",
+      "alt": "Foto 23 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 23",
+      "note": "Kenangan Februari 2026 (23)",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "m2-p24",
+      "src": "/photos/2026/februari/24.avif",
+      "alt": "Foto 24 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 24",
+      "note": "Kenangan Februari 2026 (24)",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "m2-p25",
+      "src": "/photos/2026/februari/25.avif",
+      "alt": "Foto 25 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 25",
+      "note": "Kenangan Februari 2026 (25)",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "m2-p26",
+      "src": "/photos/2026/februari/26.avif",
+      "alt": "Foto 26 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 26",
+      "note": "Kenangan Februari 2026 (26)",
+      "width": 968,
+      "height": 1296
+    },
+    {
+      "id": "m2-p27",
+      "src": "/photos/2026/februari/27.avif",
+      "alt": "Foto 27 bulan Februari 2026",
+      "date": "01/02/2026",
+      "caption": "Februari 2026 · 27",
+      "note": "Kenangan Februari 2026 (27)",
+      "width": 968,
+      "height": 1296
     }
   ],
   "3": [
@@ -294,16 +474,6 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "date": "01/03/2026",
       "caption": "Maret 2026 · 10",
       "note": "Kenangan Maret 2026 (10)",
-      "width": 960,
-      "height": 1280
-    },
-    {
-      "id": "m3-p11",
-      "src": "/photos/2026/maret/11.avif",
-      "alt": "Foto 11 bulan Maret 2026",
-      "date": "01/03/2026",
-      "caption": "Maret 2026 · 11",
-      "note": "Kenangan Maret 2026 (11)",
       "width": 960,
       "height": 1280
     },
@@ -416,16 +586,6 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "date": "01/04/2026",
       "caption": "April 2026 · 04",
       "note": "Kenangan April 2026 (04)",
-      "width": 1200,
-      "height": 1600
-    },
-    {
-      "id": "m4-p5",
-      "src": "/photos/2026/april/05.avif",
-      "alt": "Foto 05 bulan April 2026",
-      "date": "01/04/2026",
-      "caption": "April 2026 · 05",
-      "note": "Kenangan April 2026 (05)",
       "width": 1200,
       "height": 1600
     },
@@ -716,8 +876,158 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "date": "01/04/2026",
       "caption": "April 2026 · 34",
       "note": "Kenangan April 2026 (34)",
-      "width": 1200,
-      "height": 1600
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "m4-p35",
+      "src": "/photos/2026/april/35.avif",
+      "alt": "Foto 35 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 35",
+      "note": "Kenangan April 2026 (35)",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "m4-p36",
+      "src": "/photos/2026/april/36.avif",
+      "alt": "Foto 36 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 36",
+      "note": "Kenangan April 2026 (36)",
+      "width": 576,
+      "height": 1109
+    },
+    {
+      "id": "m4-p37",
+      "src": "/photos/2026/april/37.avif",
+      "alt": "Foto 37 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 37",
+      "note": "Kenangan April 2026 (37)",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "m4-p38",
+      "src": "/photos/2026/april/38.avif",
+      "alt": "Foto 38 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 38",
+      "note": "Kenangan April 2026 (38)",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "m4-p39",
+      "src": "/photos/2026/april/39.avif",
+      "alt": "Foto 39 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 39",
+      "note": "Kenangan April 2026 (39)",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "m4-p40",
+      "src": "/photos/2026/april/40.avif",
+      "alt": "Foto 40 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 40",
+      "note": "Kenangan April 2026 (40)",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "m4-p41",
+      "src": "/photos/2026/april/41.avif",
+      "alt": "Foto 41 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 41",
+      "note": "Kenangan April 2026 (41)",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "m4-p42",
+      "src": "/photos/2026/april/42.avif",
+      "alt": "Foto 42 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 42",
+      "note": "Kenangan April 2026 (42)",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "m4-p43",
+      "src": "/photos/2026/april/43.avif",
+      "alt": "Foto 43 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 43",
+      "note": "Kenangan April 2026 (43)",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": "m4-p44",
+      "src": "/photos/2026/april/44.avif",
+      "alt": "Foto 44 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 44",
+      "note": "Kenangan April 2026 (44)",
+      "width": 1390,
+      "height": 1465
+    },
+    {
+      "id": "m4-p45",
+      "src": "/photos/2026/april/45.avif",
+      "alt": "Foto 45 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 45",
+      "note": "Kenangan April 2026 (45)",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "m4-p46",
+      "src": "/photos/2026/april/46.avif",
+      "alt": "Foto 46 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 46",
+      "note": "Kenangan April 2026 (46)",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "m4-p47",
+      "src": "/photos/2026/april/47.avif",
+      "alt": "Foto 47 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 47",
+      "note": "Kenangan April 2026 (47)",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": "m4-p48",
+      "src": "/photos/2026/april/48.avif",
+      "alt": "Foto 48 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 48",
+      "note": "Kenangan April 2026 (48)",
+      "width": 719,
+      "height": 1280
+    },
+    {
+      "id": "m4-p49",
+      "src": "/photos/2026/april/49.avif",
+      "alt": "Foto 49 bulan April 2026",
+      "date": "01/04/2026",
+      "caption": "April 2026 · 49",
+      "note": "Kenangan April 2026 (49)",
+      "width": 719,
+      "height": 1280
     }
   ],
   "5": [
@@ -1422,6 +1732,16 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "note": "Kenangan Juni 2026 (35)",
       "width": 1280,
       "height": 960
+    },
+    {
+      "id": "m6-p36",
+      "src": "/photos/2026/juni/36.avif",
+      "alt": "Foto 36 bulan Juni 2026",
+      "date": "01/06/2026",
+      "caption": "Juni 2026 · 36",
+      "note": "Kenangan Juni 2026 (36)",
+      "width": 1200,
+      "height": 1600
     }
   ],
   "7": [
@@ -2270,6 +2590,96 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "note": "Kenangan Oktober 2026 (28)",
       "width": 1600,
       "height": 1200
+    },
+    {
+      "id": "m10-p29",
+      "src": "/photos/2026/oktober/29.avif",
+      "alt": "Foto 29 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 29",
+      "note": "Kenangan Oktober 2026 (29)",
+      "width": 902,
+      "height": 1600
+    },
+    {
+      "id": "m10-p30",
+      "src": "/photos/2026/oktober/30.avif",
+      "alt": "Foto 30 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 30",
+      "note": "Kenangan Oktober 2026 (30)",
+      "width": 1600,
+      "height": 737
+    },
+    {
+      "id": "m10-p31",
+      "src": "/photos/2026/oktober/31.avif",
+      "alt": "Foto 31 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 31",
+      "note": "Kenangan Oktober 2026 (31)",
+      "width": 738,
+      "height": 1600
+    },
+    {
+      "id": "m10-p32",
+      "src": "/photos/2026/oktober/32.avif",
+      "alt": "Foto 32 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 32",
+      "note": "Kenangan Oktober 2026 (32)",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "id": "m10-p33",
+      "src": "/photos/2026/oktober/33.avif",
+      "alt": "Foto 33 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 33",
+      "note": "Kenangan Oktober 2026 (33)",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "m10-p34",
+      "src": "/photos/2026/oktober/34.avif",
+      "alt": "Foto 34 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 34",
+      "note": "Kenangan Oktober 2026 (34)",
+      "width": 1599,
+      "height": 1200
+    },
+    {
+      "id": "m10-p35",
+      "src": "/photos/2026/oktober/35.avif",
+      "alt": "Foto 35 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 35",
+      "note": "Kenangan Oktober 2026 (35)",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "m10-p36",
+      "src": "/photos/2026/oktober/36.avif",
+      "alt": "Foto 36 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 36",
+      "note": "Kenangan Oktober 2026 (36)",
+      "width": 720,
+      "height": 1600
+    },
+    {
+      "id": "m10-p37",
+      "src": "/photos/2026/oktober/37.avif",
+      "alt": "Foto 37 bulan Oktober 2026",
+      "date": "01/10/2026",
+      "caption": "Oktober 2026 · 37",
+      "note": "Kenangan Oktober 2026 (37)",
+      "width": 720,
+      "height": 1280
     }
   ],
   "11": [
