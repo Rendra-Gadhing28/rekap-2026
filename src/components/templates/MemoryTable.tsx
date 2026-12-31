@@ -38,10 +38,9 @@ export default function MemoryTable({
   const tableRef = useRef<HTMLDivElement>(null);
   const playedBatchesRef = useRef<Set<number>>(new Set());
   const reducedMotion = useReducedMotion();
-  const activeMonth = useAppStore((s) => s.activeMonth);
+  const isPageActive = useAppStore((s) => s.activeMonth === month.id);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
   const cards = month.photos;
-  const isPageActive = activeMonth === month.id;
 
   const rowCount = Math.max(1, Math.ceil(cards.length / CARDS_PER_ROW));
   const tableHeightPx = Math.max(680, rowCount * ROW_STRIDE_PX + 64);
@@ -301,6 +300,7 @@ export default function MemoryTable({
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
+                      sizes="(min-width: 1280px) 232px, (min-width: 1024px) 208px, 168px"
                       className={`${PHOTO_CARD_ASPECT.polaroid} h-auto w-full rounded-[4px] object-cover`}
                     />
                     <span className="mt-3 font-sans text-xs text-slate">
@@ -359,6 +359,7 @@ export default function MemoryTable({
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
+                      sizes="(max-width: 639px) calc(100vw - 56px), calc(100vw - 72px)"
                       className={`${PHOTO_CARD_ASPECT.polaroid} h-auto w-full rounded-[8px] object-cover`}
                     />
                     <span className="mt-3 font-sans text-xs text-slate">

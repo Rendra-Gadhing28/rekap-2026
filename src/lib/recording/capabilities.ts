@@ -6,6 +6,8 @@ import type {
 } from "@/types/recording";
 
 const MIME_CANDIDATES: readonly { mime: string; label: string }[] = [
+  { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", label: "H.264 + AAC (MP4)" },
+  { mime: "video/mp4;codecs=avc1.42E01E", label: "H.264 (MP4)" },
   { mime: "video/webm;codecs=vp9,opus", label: "VP9 + Opus (WebM)" },
   { mime: "video/webm;codecs=vp9", label: "VP9 (WebM)" },
   { mime: "video/webm;codecs=av1,opus", label: "AV1 + Opus (WebM)" },

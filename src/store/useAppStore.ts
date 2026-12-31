@@ -145,12 +145,12 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   completeTransition: () => {
-    const { activeMonth, targetMonth, transitionStatus } = get();
+    const { activeMonth, targetMonth, transitionStatus, previousMonth } = get();
     if (transitionStatus === "idle") return;
 
-    set({ transitionStatus: "completing" });
     set({
-      previousMonth: targetMonth && targetMonth !== activeMonth ? activeMonth : get().previousMonth,
+      previousMonth:
+        targetMonth && targetMonth !== activeMonth ? activeMonth : previousMonth,
       activeMonth: targetMonth ?? activeMonth,
       targetMonth: null,
       direction: null,
@@ -160,6 +160,15 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   cancelTransition: () => {
+    const { transitionStatus, isTransitioning, targetMonth, direction } = get();
+    if (
+      transitionStatus === "idle" &&
+      !isTransitioning &&
+      targetMonth === null &&
+      direction === null
+    ) {
+      return;
+    }
     set({
       targetMonth: null,
       direction: null,
@@ -224,6 +233,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   completeAutoplay: () => {
+    if (get().autoplayStatus === "completed") return;
     set({ autoplayStatus: "completed" });
   },
 

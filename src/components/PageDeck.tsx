@@ -7,7 +7,7 @@ import { useAppStore } from "@/store/useAppStore";
 import { usePageTransition } from "@/components/PageTransitionContext";
 import { useLenis } from "@/components/LenisProvider";
 import { ENDING_PAGE, MONTHS } from "@/data/months";
-import type { DeckPageConfig } from "@/types/memory";
+import type { DeckPageConfig, MonthId } from "@/types/memory";
 import {
   buildDynamicDeckSegments,
   computeContentGateStatus,
@@ -32,6 +32,30 @@ import DecemberEnding from "@/components/templates/DecemberEnding";
 
 const DECK_PAGES: DeckPageConfig[] = [...MONTHS, ENDING_PAGE];
 
+interface MountedSubTimeline {
+  tl: gsap.core.Timeline;
+  startNorm: number;
+  durationNorm: number;
+}
+
+function getSubTimelineWindow(
+  seg: ReturnType<typeof buildDynamicDeckSegments>[number],
+  totalDistance: number
+): { startNorm: number; durationNorm: number } {
+  const startNorm = seg.startPx / totalDistance;
+  const internalNorm = seg.internalPx / totalDistance;
+  const overflowRatio = seg.overflowY > 0 ? seg.overflowY / seg.internalPx : 0;
+  const overflowNorm = internalNorm * overflowRatio;
+  const interactionNorm = internalNorm - overflowNorm;
+  const startAtBeginning =
+    seg.month.template === "parallax" || seg.month.template === "table";
+
+  return {
+    startNorm: startAtBeginning ? startNorm : startNorm + overflowNorm,
+    durationNorm: startAtBeginning ? internalNorm : interactionNorm,
+  };
+}
+
 export default function PageDeck({
   initialMonthId = 1,
 }: {
@@ -43,15 +67,21 @@ export default function PageDeck({
   const timelineBuildersRef = useRef<
     Record<string, () => gsap.core.Timeline>
   >({});
+  const mountedTimelinesRef = useRef<Record<string, MountedSubTimeline>>({});
+  const masterRef = useRef<gsap.core.Timeline | null>(null);
 
   const reducedMotion = useReducedMotion();
   const { lenis } = useLenis();
-  const activeMonth = useAppStore((s) => s.activeMonth);
   const setActiveMonth = useAppStore((s) => s.setActiveMonth);
+  const setActiveDeckId = useAppStore((s) => s.setActiveDeckId);
   const setContentGateStatus = useAppStore((s) => s.setContentGateStatus);
   const setIsTransitioning = useAppStore((s) => s.setIsTransitioning);
   const setIsPendantLight = useAppStore((s) => s.setIsPendantLight);
   const { registerMonthScrollTarget } = usePageTransition();
+
+  const [activePageIndex, setActivePageIndex] = useState<number>(() =>
+    Math.min(DECK_PAGES.length - 1, Math.max(0, initialMonthId - 1))
+  );
 
   const lastScrollPxRef = useRef<number>(0);
   const cooldownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -68,18 +98,19 @@ export default function PageDeck({
     if (!stage) return;
 
     const nextWidth = window.innerWidth;
-    const nextMap: Record<string, number> = {};
+    const measuredMap: Record<string, number> = {};
 
     cardRefs.current.forEach((card, index) => {
       const page = DECK_PAGES[index];
       const contentEl = card?.querySelector<HTMLElement>("[data-card-content]");
       const frameEl = contentEl?.parentElement;
       if (!page || !contentEl || !frameEl) return;
+      if (contentEl.childElementCount === 0) return;
 
       const frameHeight =
         frameEl.clientHeight || stage.clientHeight || window.innerHeight;
       const contentHeight = contentEl.scrollHeight;
-      nextMap[String(page.id)] = Math.max(
+      measuredMap[String(page.id)] = Math.max(
         0,
         Math.ceil(contentHeight - frameHeight)
       );
@@ -87,11 +118,10 @@ export default function PageDeck({
 
     setViewportWidth((prev) => (prev === nextWidth ? prev : nextWidth));
     setOverflowMap((prev) => {
-      const changed = DECK_PAGES.some(
-        (p) =>
-          Math.abs((prev[String(p.id)] ?? 0) - (nextMap[String(p.id)] ?? 0)) > 4
+      const changed = Object.entries(measuredMap).some(
+        ([id, val]) => Math.abs((prev[id] ?? 0) - val) > 4
       );
-      return changed ? nextMap : prev;
+      return changed ? { ...prev, ...measuredMap } : prev;
     });
   }, []);
 
@@ -138,6 +168,12 @@ export default function PageDeck({
   );
 
   const totalDistance = segments[segments.length - 1]?.endPx ?? 0;
+  const segmentsRef = useRef(segments);
+  const totalDistanceRef = useRef(totalDistance);
+  useEffect(() => {
+    segmentsRef.current = segments;
+    totalDistanceRef.current = totalDistance;
+  }, [segments, totalDistance]);
 
   // Preserve relative scroll position inside active page when dynamic heights recalculate
   useEffect(() => {
@@ -181,9 +217,55 @@ export default function PageDeck({
   const registerTimelineForPage = useCallback(
     (pageId: string) => (build: () => gsap.core.Timeline) => {
       timelineBuildersRef.current[pageId] = build;
+
+      const master = masterRef.current;
+      const totalDist = totalDistanceRef.current;
+      if (!master || totalDist <= 0) return;
+
+      const seg = segmentsRef.current.find(
+        (s) => String(s.month.id) === pageId
+      );
+      if (!seg) return;
+
+      mountedTimelinesRef.current[pageId]?.tl.kill();
+      const { startNorm, durationNorm } = getSubTimelineWindow(seg, totalDist);
+      if (durationNorm <= 0) return;
+
+      const subTl = build();
+      subTl.pause();
+      const progress = master.progress();
+      const localP = Math.min(
+        1,
+        Math.max(0, (progress - startNorm) / durationNorm)
+      );
+      subTl.progress(localP);
+      mountedTimelinesRef.current[pageId] = {
+        tl: subTl,
+        startNorm,
+        durationNorm,
+      };
     },
     []
   );
+
+  // Dispose sub-timelines for pages outside the active ±1 window
+  useEffect(() => {
+    const nearIds = new Set<string>();
+    for (
+      let i = Math.max(0, activePageIndex - 1);
+      i <= Math.min(DECK_PAGES.length - 1, activePageIndex + 1);
+      i++
+    ) {
+      nearIds.add(String(DECK_PAGES[i].id));
+    }
+    Object.keys(mountedTimelinesRef.current).forEach((pageId) => {
+      if (!nearIds.has(pageId)) {
+        mountedTimelinesRef.current[pageId].tl.kill();
+        delete mountedTimelinesRef.current[pageId];
+        delete timelineBuildersRef.current[pageId];
+      }
+    });
+  }, [activePageIndex]);
 
   // Register scroll positions for Navbar jump-scroll
   useEffect(() => {
@@ -194,7 +276,7 @@ export default function PageDeck({
     });
   }, [segments, registerMonthScrollTarget]);
 
-  // Support deep-link ?bulan=N
+      // Support deep-link ?bulan=N
   useEffect(() => {
     if (initialMonthId > 1 && initialMonthId <= 12) {
       const seg = segments.find(
@@ -229,7 +311,23 @@ export default function PageDeck({
       });
       initVerticalCardStack(cardRefs.current, viewportWidth);
 
+      const syncMountedSubTimelines = (progress: number) => {
+        Object.values(mountedTimelinesRef.current).forEach(
+          ({ tl, startNorm, durationNorm }) => {
+            if (durationNorm <= 0) return;
+            const localP = Math.min(
+              1,
+              Math.max(0, (progress - startNorm) / durationNorm)
+            );
+            tl.progress(localP);
+          }
+        );
+      };
+
       const master = gsap.timeline({
+        onUpdate: () => {
+          syncMountedSubTimelines(master.progress());
+        },
         scrollTrigger: {
           trigger: deck,
           start: "top top",
@@ -247,16 +345,20 @@ export default function PageDeck({
                   lastScrollPxRef.current,
                   currentPx
                 );
-            if (clampedOvershoot !== null && lenis) {
+            if (clampedOvershoot !== null) {
               lastScrollPxRef.current = clampedOvershoot;
-              lenis.stop();
-              lenis.scrollTo(clampedOvershoot, { immediate: true });
-              if (cooldownTimerRef.current) {
-                clearTimeout(cooldownTimerRef.current);
+              if (lenis) {
+                lenis.stop();
+                lenis.scrollTo(clampedOvershoot, { immediate: true });
+                if (cooldownTimerRef.current) {
+                  clearTimeout(cooldownTimerRef.current);
+                }
+                cooldownTimerRef.current = setTimeout(() => {
+                  lenis.start();
+                }, 160);
+              } else {
+                window.scrollTo(0, clampedOvershoot);
               }
-              cooldownTimerRef.current = setTimeout(() => {
-                lenis.start();
-              }, 160);
               return;
             }
             lastScrollPxRef.current = currentPx;
@@ -269,30 +371,49 @@ export default function PageDeck({
               localPx,
               isInFlipPhase,
             } = resolved;
-            setActiveMonth(currentSeg.month.id as number);
-            setIsTransitioning(isInFlipPhase);
-
-            const gateStatus = computeContentGateStatus(
-              localPx,
-              currentSeg.internalPx,
-              currentSeg.month.id === "ending"
-            );
-            setContentGateStatus(gateStatus);
-
+            let desiredLight = false;
             if (currentSeg.month.template === "wheel") {
               const localProgress =
                 localPx / Math.max(1, currentSeg.internalPx);
               const lightThreshold =
                 currentSeg.month.id === 1 ? 0.5 : 0.18;
-              setIsPendantLight(
-                localProgress >= lightThreshold && localProgress <= 1.05
-              );
-            } else {
-              setIsPendantLight(false);
+              desiredLight =
+                localProgress >= lightThreshold && localProgress <= 1.05;
             }
+
+            const nextIndex = DECK_PAGES.findIndex(
+              (p) => p.id === currentSeg.month.id
+            );
+            if (nextIndex !== -1) {
+              setActivePageIndex((prev) =>
+                prev === nextIndex ? prev : nextIndex
+              );
+            }
+
+            const st = useAppStore.getState();
+            const gateStatus = computeContentGateStatus(
+              localPx,
+              currentSeg.internalPx,
+              currentSeg.month.id === "ending"
+            );
+            const nextDeckId =
+              currentSeg.month.id === "ending"
+                ? "ending"
+                : (currentSeg.month.id as MonthId);
+            if (st.activeDeckId !== nextDeckId) {
+              setActiveDeckId(nextDeckId);
+            }
+            if (st.isTransitioning !== isInFlipPhase) setIsTransitioning(isInFlipPhase);
+            if (st.contentGateStatus !== gateStatus) setContentGateStatus(gateStatus);
+            if (st.isPendantLight !== desiredLight) setIsPendantLight(desiredLight);
           },
         },
       });
+      masterRef.current = master;
+
+      // Rebuild mounted sub-timelines against the fresh master
+      Object.values(mountedTimelinesRef.current).forEach(({ tl }) => tl.kill());
+      mountedTimelinesRef.current = {};
 
       segments.forEach((seg, index) => {
         const startNorm = seg.startPx / totalDistance;
@@ -310,7 +431,6 @@ export default function PageDeck({
         const overflowRatio =
           seg.overflowY > 0 ? seg.overflowY / seg.internalPx : 0;
         const overflowNorm = internalNorm * overflowRatio;
-        const interactionNorm = internalNorm - overflowNorm;
 
         if (contentEl && seg.overflowY > 0 && overflowNorm > 0) {
           master.fromTo(
@@ -321,20 +441,20 @@ export default function PageDeck({
           );
         }
 
-        const buildTimeline =
-          timelineBuildersRef.current[String(seg.month.id)];
-        if (buildTimeline && interactionNorm > 0) {
-          const internalTl = buildTimeline();
-          const startAtBeginning =
-            seg.month.template === "parallax" || seg.month.template === "table";
-          const tlDuration = startAtBeginning
-            ? internalNorm
-            : interactionNorm;
-          internalTl.duration(tlDuration);
-          master.add(
-            internalTl,
-            startAtBeginning ? startNorm : startNorm + overflowNorm
-          );
+        const pageId = String(seg.month.id);
+        const buildTimeline = timelineBuildersRef.current[pageId];
+        if (buildTimeline) {
+          const { startNorm: subStartNorm, durationNorm: subDurationNorm } =
+            getSubTimelineWindow(seg, totalDistance);
+          if (subDurationNorm > 0) {
+            const subTl = buildTimeline();
+            subTl.pause();
+            mountedTimelinesRef.current[pageId] = {
+              tl: subTl,
+              startNorm: subStartNorm,
+              durationNorm: subDurationNorm,
+            };
+          }
         }
 
         // Phase B: flip AFTER internal reading & template animation finish
@@ -353,8 +473,14 @@ export default function PageDeck({
       });
 
       ScrollTrigger.refresh();
+      syncMountedSubTimelines(master.progress());
 
       return () => {
+        masterRef.current = null;
+        Object.values(mountedTimelinesRef.current).forEach(({ tl }) =>
+          tl.kill()
+        );
+        mountedTimelinesRef.current = {};
         if (cooldownTimerRef.current) {
           clearTimeout(cooldownTimerRef.current);
           cooldownTimerRef.current = null;
@@ -450,31 +576,29 @@ export default function PageDeck({
         style={{ perspective: `${getResponsivePerspective(viewportWidth)}px` }}
       >
         <div role="status" aria-live="polite" className="sr-only">
-          {MONTHS.find((m) => m.id === activeMonth)?.name} 2026
+          {DECK_PAGES[activePageIndex]?.id === "ending"
+            ? "Penutup 2026"
+            : `${DECK_PAGES[activePageIndex]?.name} 2026`}
         </div>
         <div className="relative h-full w-full">
-          {DECK_PAGES.map((page, index) => (
-            <PageCard
-              key={page.id}
-              ref={(el) => {
-                cardRefs.current[index] = el;
-              }}
-              month={page}
-              zIndex={index + 1}
-              isActive={
-                page.id === "ending"
-                  ? activeMonth === 12 + 1 // ending marker
-                  : activeMonth === page.id
-              }
-              isNearActive={
-                page.id === "ending"
-                  ? Math.abs(13 - activeMonth) <= 1
-                  : Math.abs(page.id - activeMonth) <= 1
-              }
-            >
-              {renderPageTemplate(page)}
-            </PageCard>
-          ))}
+          {DECK_PAGES.map((page, index) => {
+            const isNear = Math.abs(index - activePageIndex) <= 1;
+            const isActive = index === activePageIndex;
+            return (
+              <PageCard
+                key={page.id}
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
+                month={page}
+                zIndex={index + 1}
+                isActive={isActive}
+                isNearActive={isNear}
+              >
+                {isNear ? renderPageTemplate(page) : null}
+              </PageCard>
+            );
+          })}
         </div>
       </div>
     </div>

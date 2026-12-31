@@ -8,8 +8,9 @@ import { useAppStore } from "@/store/useAppStore";
 
 const COUNTDOWN_STEPS = [3, 2, 1] as const;
 const STEP_DURATION_MS = 800;
-const BASE_SCROLL_PX_PER_SEC = 165;
+const BASE_SCROLL_PX_PER_SEC = 320;
 const DECEL_DISTANCE_PX = 320;
+const SCROLL_STEP_MS = 50;
 
 const INTERRUPT_KEYS = new Set([
   "ArrowUp",
@@ -175,18 +176,13 @@ export default function CinematicAutoplay() {
     }
   );
 
-  // Automatic scroll controller synced on GSAP's shared ticker + Lenis
+  // Automatic scroll controller with step-based timing (50ms intervals)
   useEffect(() => {
     if (autoplayStatus !== "playing") return;
 
     virtualScrollRef.current = lenis ? lenis.scroll : window.scrollY;
-    let lastTimeSec = performance.now() / 1000;
 
-    const onTick = () => {
-      const nowSec = performance.now() / 1000;
-      const dt = Math.min(Math.max(0, nowSec - lastTimeSec), 0.05);
-      lastTimeSec = nowSec;
-
+    const onStep = () => {
       const maxScroll = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight
@@ -205,13 +201,14 @@ export default function CinematicAutoplay() {
           : 1;
       const speedPx =
         (reducedMotion ? BASE_SCROLL_PX_PER_SEC * 0.85 : BASE_SCROLL_PX_PER_SEC) *
-        speedFactor;
+        speedFactor *
+        (SCROLL_STEP_MS / 1000);
 
-      const nextY = Math.min(maxScroll, currentY + speedPx * dt);
+      const nextY = Math.min(maxScroll, currentY + speedPx);
       virtualScrollRef.current = nextY;
 
       if (lenis && !reducedMotion) {
-        lenis.scrollTo(nextY, { immediate: true });
+        lenis.scrollTo(nextY, { duration: SCROLL_STEP_MS / 1000, immediate: true });
       } else {
         window.scrollTo(0, nextY);
       }
@@ -221,10 +218,10 @@ export default function CinematicAutoplay() {
       }
     };
 
-    gsap.ticker.add(onTick);
+    const interval = window.setInterval(onStep, SCROLL_STEP_MS);
 
     return () => {
-      gsap.ticker.remove(onTick);
+      window.clearInterval(interval);
     };
   }, [autoplayStatus, lenis, reducedMotion, completeAutoplay]);
 

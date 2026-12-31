@@ -134,7 +134,7 @@ export class HybridRecordingSession {
         { create: true }
       );
       const videoHandle = await sessionDirHandle.getFileHandle(
-        "recap_2026.webm",
+        "recap_2026.mp4",
         { create: true }
       );
       videoWritable = await videoHandle.createWritable();

@@ -143,6 +143,11 @@ export default function ParallaxPhotostrip({
                               width={framePhoto.width}
                               height={framePhoto.height}
                               loading="lazy"
+                              sizes={
+                                isLarger
+                                  ? "(max-width: 767px) 100px, 180px"
+                                  : "(max-width: 767px) 76px, 180px"
+                              }
                               className={`${PHOTO_CARD_ASPECT.primary} h-auto w-full object-cover transition-transform duration-700 ease-out hover:scale-110`}
                             />
                           </div>

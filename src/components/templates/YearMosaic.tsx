@@ -25,8 +25,7 @@ export default function YearMosaic({
   const sectionRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-  const activeMonth = useAppStore((s) => s.activeMonth);
-  const isPageActive = activeMonth === month.id;
+  const isPageActive = useAppStore((s) => s.activeMonth === month.id);
   const [hasRevealed, setHasRevealed] = useState(false);
 
   // Stage 1: Initial reveal at ~50% visibility (play-once, never hides again)

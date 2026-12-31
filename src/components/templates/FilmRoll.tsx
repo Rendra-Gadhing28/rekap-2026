@@ -119,6 +119,7 @@ export default function FilmRoll({
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
+                sizes="(max-width: 767px) 236px, 308px"
                 className={`${PHOTO_CARD_ASPECT.primary} h-auto w-full object-cover transition-transform duration-700 ease-out hover:scale-110`}
               />
             </div>

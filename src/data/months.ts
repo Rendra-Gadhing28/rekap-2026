@@ -89,7 +89,7 @@ export const MONTHS: MonthConfig[] = [
     route: "/bulan/6",
     title: "Eh, sudah separuh",
     subtitle: "[Subjudul Juni 2026]",
-    story: "[Cerita Juni 2026 · ganti dengan catatan asli]",
+    story: "",
     background: "var(--bg-jun)",
     template: "mosaic",
     photos: MONTH_PHOTOS[6],

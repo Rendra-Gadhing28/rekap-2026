@@ -135,6 +135,7 @@ export default function DecemberEnding({
                     alt={cover.alt}
                     width={cover.width}
                     height={cover.height}
+                    sizes="(max-width: 639px) 30vw, (max-width: 767px) 23vw, 150px"
                     className={`${PHOTO_CARD_ASPECT.primary} h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110`}
                   />
                 </div>

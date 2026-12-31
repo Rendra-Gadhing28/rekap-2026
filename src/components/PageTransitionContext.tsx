@@ -56,8 +56,8 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
       const targetY = scrollTargetsRef.current[targetMonthId];
       if (typeof targetY === "number") {
+        setIsProgrammaticJump(true);
         if (lenis && !reducedMotion) {
-          setIsProgrammaticJump(true);
           lenis.scrollTo(targetY, {
             duration: 1.1,
             onComplete: () => setIsProgrammaticJump(false),
@@ -67,6 +67,10 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
             top: targetY,
             behavior: reducedMotion ? "auto" : "smooth",
           });
+          window.setTimeout(
+            () => setIsProgrammaticJump(false),
+            reducedMotion ? 50 : 700
+          );
         }
         return;
       }

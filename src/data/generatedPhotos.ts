@@ -1091,18 +1091,9 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "width": 1600,
       "height": 1200
     },
+
     {
       "id": "m5-p7",
-      "src": "/photos/2026/mei/07.avif",
-      "alt": "Foto 07 bulan Mei 2026",
-      "date": "01/05/2026",
-      "caption": "Mei 2026 · 07",
-      "note": "Kenangan Mei 2026 (07)",
-      "width": 1200,
-      "height": 1600
-    },
-    {
-      "id": "m5-p8",
       "src": "/photos/2026/mei/08.avif",
       "alt": "Foto 08 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1112,7 +1103,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p9",
+      "id": "m5-p8",
       "src": "/photos/2026/mei/09.avif",
       "alt": "Foto 09 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1122,7 +1113,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p10",
+      "id": "m5-p9",
       "src": "/photos/2026/mei/10.avif",
       "alt": "Foto 10 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1132,7 +1123,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p11",
+      "id": "m5-p10",
       "src": "/photos/2026/mei/11.avif",
       "alt": "Foto 11 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1142,7 +1133,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p12",
+      "id": "m5-p11",
       "src": "/photos/2026/mei/12.avif",
       "alt": "Foto 12 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1152,7 +1143,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p13",
+      "id": "m5-p12",
       "src": "/photos/2026/mei/13.avif",
       "alt": "Foto 13 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1162,7 +1153,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p14",
+      "id": "m5-p13",
       "src": "/photos/2026/mei/14.avif",
       "alt": "Foto 14 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1172,7 +1163,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p15",
+      "id": "m5-p14",
       "src": "/photos/2026/mei/15.avif",
       "alt": "Foto 15 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1182,7 +1173,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p16",
+      "id": "m5-p15",
       "src": "/photos/2026/mei/16.avif",
       "alt": "Foto 16 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1192,7 +1183,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1024
     },
     {
-      "id": "m5-p17",
+      "id": "m5-p16",
       "src": "/photos/2026/mei/17.avif",
       "alt": "Foto 17 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1202,7 +1193,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p18",
+      "id": "m5-p17",
       "src": "/photos/2026/mei/18.avif",
       "alt": "Foto 18 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1212,7 +1203,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1280
     },
     {
-      "id": "m5-p19",
+      "id": "m5-p18",
       "src": "/photos/2026/mei/19.avif",
       "alt": "Foto 19 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1222,7 +1213,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 960
     },
     {
-      "id": "m5-p20",
+      "id": "m5-p19",
       "src": "/photos/2026/mei/20.avif",
       "alt": "Foto 20 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1232,7 +1223,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p21",
+      "id": "m5-p20",
       "src": "/photos/2026/mei/21.avif",
       "alt": "Foto 21 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1242,7 +1233,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p22",
+      "id": "m5-p21",
       "src": "/photos/2026/mei/22.avif",
       "alt": "Foto 22 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1252,7 +1243,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p23",
+      "id": "m5-p22",
       "src": "/photos/2026/mei/23.avif",
       "alt": "Foto 23 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1262,7 +1253,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p24",
+      "id": "m5-p23",
       "src": "/photos/2026/mei/24.avif",
       "alt": "Foto 24 bulan Mei 2026",
       "date": "01/05/2026",
@@ -1272,7 +1263,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p25",
+      "id": "m5-p24",
       "src": "/photos/2026/mei/25.avif",
       "alt": "Foto 25 bulan Mei 2026",
       "date": "03/05/2026",
@@ -1282,7 +1273,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1280
     },
     {
-      "id": "m5-p26",
+      "id": "m5-p25",
       "src": "/photos/2026/mei/26.avif",
       "alt": "Foto 26 bulan Mei 2026",
       "date": "03/05/2026",
@@ -1292,7 +1283,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1280
     },
     {
-      "id": "m5-p27",
+      "id": "m5-p26",
       "src": "/photos/2026/mei/27.avif",
       "alt": "Foto 27 bulan Mei 2026",
       "date": "05/05/2026",
@@ -1302,7 +1293,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p28",
+      "id": "m5-p27",
       "src": "/photos/2026/mei/28.avif",
       "alt": "Foto 28 bulan Mei 2026",
       "date": "19/05/2026",
@@ -1312,7 +1303,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p29",
+      "id": "m5-p28",
       "src": "/photos/2026/mei/29.avif",
       "alt": "Foto 29 bulan Mei 2026",
       "date": "20/05/2026",
@@ -1322,7 +1313,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 720
     },
     {
-      "id": "m5-p30",
+      "id": "m5-p29",
       "src": "/photos/2026/mei/30.avif",
       "alt": "Foto 30 bulan Mei 2026",
       "date": "22/05/2026",
@@ -1332,7 +1323,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p31",
+      "id": "m5-p30",
       "src": "/photos/2026/mei/31.avif",
       "alt": "Foto 31 bulan Mei 2026",
       "date": "22/05/2026",
@@ -1342,7 +1333,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1600
     },
     {
-      "id": "m5-p32",
+      "id": "m5-p31",
       "src": "/photos/2026/mei/32.avif",
       "alt": "Foto 32 bulan Mei 2026",
       "date": "25/05/2026",
@@ -1352,7 +1343,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p33",
+      "id": "m5-p32",
       "src": "/photos/2026/mei/33.avif",
       "alt": "Foto 33 bulan Mei 2026",
       "date": "25/05/2026",
@@ -1362,7 +1353,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p34",
+      "id": "m5-p33",
       "src": "/photos/2026/mei/34.avif",
       "alt": "Foto 34 bulan Mei 2026",
       "date": "25/05/2026",
@@ -1372,7 +1363,7 @@ export const MONTH_PHOTOS: Record<MonthId, PhotoItem[]> = {
       "height": 1200
     },
     {
-      "id": "m5-p35",
+      "id": "m5-p34",
       "src": "/photos/2026/mei/35.avif",
       "alt": "Foto 35 bulan Mei 2026",
       "date": "01/05/2026",

@@ -226,6 +226,7 @@ export default function BentoGridTemplate({
                       width={photo.width}
                       height={photo.height}
                       priority={index === 0}
+                      sizes="(max-width: 639px) 44vw, (max-width: 1023px) 27vw, 18vw"
                       style={{
                         objectPosition: photo.focalPoint ?? "50% 35%",
                       }}

@@ -28,7 +28,13 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (reducedMotion) {
+    const isTouchDevice =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches ||
+        ("ontouchstart" in window &&
+          !window.matchMedia("(pointer: fine)").matches));
+
+    if (reducedMotion || isTouchDevice) {
       return;
     }
 
@@ -60,19 +66,7 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
     };
   }, [reducedMotion]);
 
-  useEffect(() => {
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
 
-    const rafId = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-
-    return () => cancelAnimationFrame(rafId);
-  }, [pathname, lenis]);
 
   return (
     <LenisContext.Provider value={{ lenis }}>{children}</LenisContext.Provider>

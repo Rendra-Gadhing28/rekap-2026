@@ -157,6 +157,7 @@ export default function StackedCards({
                         alt={photo.alt}
                         width={photo.width}
                         height={photo.height}
+                        sizes="(max-width: 767px) calc(100vw - 80px), 490px"
                         style={{
                           objectPosition: photo.focalPoint ?? "50% 35%",
                         }}
@@ -199,6 +200,7 @@ export default function StackedCards({
                         alt={photo.alt}
                         width={photo.width}
                         height={photo.height}
+                        sizes="(max-width: 767px) calc(100vw - 80px), 520px"
                         style={{
                           objectPosition: photo.focalPoint ?? "50% 35%",
                         }}
