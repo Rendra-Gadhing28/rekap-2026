@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -21,6 +21,16 @@ export default function StackedCards({
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const cards = month.photos;
+
+  if (!cards || cards.length === 0) {
+    return (
+      <section className="w-full">
+        <div className="rounded-lg bg-mist/50 p-8 text-center text-slate">
+          Belum ada foto untuk bulan ini.
+        </div>
+      </section>
+    );
+  }
 
   useGSAP(
     () => {

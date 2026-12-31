@@ -73,14 +73,15 @@ export default function PageDeck({
   const reducedMotion = useReducedMotion();
   const { lenis } = useLenis();
   const setActiveMonth = useAppStore((s) => s.setActiveMonth);
+  const activeDeckId = useAppStore((s) => s.activeDeckId);
   const setActiveDeckId = useAppStore((s) => s.setActiveDeckId);
   const setContentGateStatus = useAppStore((s) => s.setContentGateStatus);
   const setIsTransitioning = useAppStore((s) => s.setIsTransitioning);
   const setIsPendantLight = useAppStore((s) => s.setIsPendantLight);
   const { registerMonthScrollTarget } = usePageTransition();
 
-  const [activePageIndex, setActivePageIndex] = useState<number>(() =>
-    Math.min(DECK_PAGES.length - 1, Math.max(0, initialMonthId - 1))
+  const activePageIndex = DECK_PAGES.findIndex(
+    (p) => p.id === activeDeckId
   );
 
   const lastScrollPxRef = useRef<number>(0);
@@ -105,8 +106,7 @@ export default function PageDeck({
       const contentEl = card?.querySelector<HTMLElement>("[data-card-content]");
       const frameEl = contentEl?.parentElement;
       if (!page || !contentEl || !frameEl) return;
-      if (contentEl.childElementCount === 0) return;
-
+      // ponytail: empty content measures 0; real height arrives on re-measure when children mount
       const frameHeight =
         frameEl.clientHeight || stage.clientHeight || window.innerHeight;
       const contentHeight = contentEl.scrollHeight;
@@ -248,12 +248,12 @@ export default function PageDeck({
     []
   );
 
-  // Dispose sub-timelines for pages outside the active ±1 window
+  // Dispose sub-timelines for pages outside the active ±2 window
   useEffect(() => {
     const nearIds = new Set<string>();
     for (
-      let i = Math.max(0, activePageIndex - 1);
-      i <= Math.min(DECK_PAGES.length - 1, activePageIndex + 1);
+      let i = Math.max(0, activePageIndex - 2);
+      i <= Math.min(DECK_PAGES.length - 1, activePageIndex + 2);
       i++
     ) {
       nearIds.add(String(DECK_PAGES[i].id));
@@ -379,15 +379,6 @@ export default function PageDeck({
                 currentSeg.month.id === 1 ? 0.5 : 0.18;
               desiredLight =
                 localProgress >= lightThreshold && localProgress <= 1.05;
-            }
-
-            const nextIndex = DECK_PAGES.findIndex(
-              (p) => p.id === currentSeg.month.id
-            );
-            if (nextIndex !== -1) {
-              setActivePageIndex((prev) =>
-                prev === nextIndex ? prev : nextIndex
-              );
             }
 
             const st = useAppStore.getState();
@@ -582,7 +573,7 @@ export default function PageDeck({
         </div>
         <div className="relative h-full w-full">
           {DECK_PAGES.map((page, index) => {
-            const isNear = Math.abs(index - activePageIndex) <= 1;
+            const isNear = Math.abs(index - activePageIndex) <= 2;
             const isActive = index === activePageIndex;
             return (
               <PageCard

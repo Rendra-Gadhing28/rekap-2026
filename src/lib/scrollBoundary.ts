@@ -1,7 +1,7 @@
 import type { DynamicDeckSegment } from "@/lib/contentGate";
 
 export const SCROLL_BOUNDARY_EPSILON_PX = 2;
-export const MAX_SINGLE_TICK_OVERSHOOT_PX = 40;
+export const MAX_SINGLE_TICK_OVERSHOOT_PX = 240;
 
 export interface ScrollResolution {
   segment: DynamicDeckSegment;
